@@ -1,0 +1,10 @@
+# Rendered output and Quarto build files
+*.pdf
+*.html
+*_files/
+.quarto/
+
+# OS and editor files
+.DS_Store
+.Rproj.user/
+.Rhistory

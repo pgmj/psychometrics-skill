@@ -1,0 +1,206 @@
+---
+title: |
+  <PAPER TITLE>
+subtitle: Appraisal of a published validation study
+date: today
+format:
+  typst:
+    toc: false
+    number-sections: false
+    colorlinks: true
+bibliography: refs.bib
+csl: apa.csl
+citation-location: document
+---
+
+<!--
+TEMPLATE for appraising a psychometric validation paper that is already
+published, for someone deciding whether to use the instrument, cite the study,
+include it in a systematic review or present it at a journal club. Delete this
+comment and every prompt comment before rendering. Keep only the sections that
+apply. Requires apa.csl and a refs.bib in this same folder (Typst cannot read a
+bibliography outside the render folder). Copy apa.csl from the skill's
+references/ folder, and copy the cited entries from references/refs.bib into
+the local refs.bib.
+
+Inputs: the published article and its supplementary material, any shared data
+and code, and the reader's intended use of the scores.
+
+Rank every issue as UNDERMINES A MAIN CLAIM (the claim does not stand on the
+reported evidence), WEAKENS A CLAIM (the claim may hold but the evidence is
+thinner than presented) or MINOR. For each, state the consequence for someone
+using the scores, not a fix for the authors.
+-->
+
+## Citation and intended use
+
+<!-- Full reference of the paper (with DOI). Then the reader's question: which
+population, setting and language version, and which score (total, subscales,
+individual items, change scores). The verdict below depends on this. If the
+intended use is not stated, ask for it, or appraise the uses the paper itself
+recommends. -->
+
+## Bottom line
+
+<!-- Two or three sentences per intended use: is the use supported by the
+reported evidence, supported with caveats, or not supported? Name the one or two
+issues that drive the verdict. Example: "The total score is supported for
+adults in primary care. The two subscale scores are not, because ..." -->
+
+## What the paper claims
+
+<!-- A short list of the paper's main measurement claims as the authors state
+them (e.g. "the scale is unidimensional", "the subscales are distinct",
+"scores are comparable across sex and age groups", "reliability is adequate
+for individual use"). Quote or closely paraphrase, so each issue below can be
+tied to a claim. -->
+
+1.
+
+## Issues that undermine a main claim
+
+<!-- Numbered list. For each: the claim affected, what was reported (section,
+table), why the evidence does not support the claim (with a methods citation),
+and the consequence for users of the scores. -->
+
+1.
+
+## Issues that weaken a claim
+
+1.
+
+## Minor issues
+
+1.
+
+## Criterion by criterion
+
+<!-- One short paragraph per criterion: which test was reported, which cutoff,
+how the cutoff was justified, and what that means for the claim. A criterion
+with no reported test is a gap in the evidence, not a pass. Drop rows that do
+not apply to the model (e.g. threshold ordering for dichotomous items). -->
+
+| Criterion | Test reported | Cutoff and justification | Consequence for use |
+|---|---|---|---|
+| Unidimensionality | | | |
+| Local independence | | | |
+| Invariance (DIF) | | | |
+| Monotonicity | | | |
+| Reliability (with CI) | | | |
+| Targeting | | | |
+
+### Sample size and power
+
+<!-- Was N large enough to detect misfit, local dependence and DIF, not only to
+estimate the parameters? Where power was low, "no problem found" is weak
+evidence that the criterion holds [@johanssonSimulationbasedCutoffsConditional2026]. -->
+
+### Cutoffs
+
+<!-- List every fixed cutoff used (MSQ ranges, Q3 > 0.2, eigenvalue > 2.0,
+Hu and Bentler, DeltaCFI 0.01, 0.5-logit DIF). For each, ask what it was
+derived from and whether it generalizes to this model, estimator and sample.
+Say how the conclusion could change under a simulation-based cutoff
+[@mullerItemFitStatistics2020; @johanssonDetectingItemMisfit2025;
+@johanssonSimulationbasedCutoffsConditional2026;
+@mcneishHowPsychologistsDetermine2026]. Asymptotic item-restscore p-values
+are miscalibrated [@kreinerNoteItemRestscore2011;
+@johanssonCalibrationAsymptoticItemRestscore2026]. -->
+
+### CFA model fit
+
+<!-- See SKILL.md "CFA, MGCFA and bifactor model fit". Skip if no CFA.
+- Fixed fit cutoffs: how far does "good fit" go, given the loadings,
+  estimator and N? A pass under Hu and Bentler may not exclude meaningful
+  misfit [@mcneishDynamicFitIndex2021; @groskurthWhyWeNeed2024].
+- Full loading matrix, factor correlations and residual correlations
+  reported? If not, local misfit cannot be checked.
+- Invariance: tested at the level the intended use needs (scalar for
+  comparing means, strict for variances, reliability or a shared cut score)?
+  Dependent groups modelled as such?
+- Bifactor: does the stated use (total score, subscales) match the strength
+  indices (ECV, PUC, omega-H), and are those reported with CIs? -->
+
+### Many-facet / rater designs
+
+<!-- See SKILL.md "Many-facet Rasch models and rater-mediated designs". Skip
+if no MFRM. Dependence across criteria within rater x object? Rater fit judged
+by fixed MSQ ranges? Near-extreme raters and agreement under a ceiling?
+Separation reliability overstated under dependence? -->
+
+### Reliability and individual change
+
+<!-- Is precision reported across the score range, or only as one
+coefficient? Is it adequate where the intended use needs it, e.g. at a cut
+point [@mcneishReliabilityRepresentativenessHow2025]? If the paper supports
+individual change scores: were critical values for the Rasch change index
+computed for the sample rather than taken as 1.96, and was carry-over between
+occasions checked [@johanssonExactNullRasch2026]? -->
+
+### Estimator
+
+<!-- Ordinal estimator (WLSMV/ULSMV), MLR or plain ML? If MLR, is there
+evidence that thresholds are close to equally spaced, or only an appeal to
+low skewness? Missing-data handling
+and n per model stated? -->
+
+### 1. Unidimensionality
+
+<!-- See SKILL.md section 1. -->
+
+### 2. Local independence
+
+<!-- See SKILL.md section 2. Tested at all? Near-duplicate items? Undetected
+local dependence inflates reliability and can manufacture a general factor. -->
+
+### 3. Invariance (DIF)
+
+<!-- See SKILL.md section 3. Which groups, which anchor, stepwise resolution,
+DIF impact? Were the groups relevant to the intended use tested? -->
+
+### 4. Monotonicity
+
+<!-- See SKILL.md section 4. Item-level threshold table with SEs? If
+categories were collapsed, was it justified beyond the threshold estimates,
+has the revised format been tested in new data, and is reliability reported
+for both scorings? On a bipolar agreement scale, could the neutral middle
+category have been used as "don't know" or "can't decide", and how was that
+handled [@ostiniPolytomousItemResponse2006;
+@anselmiAssessingThresholdOrdering2026]? If the RSM was used, is
+equal threshold spacing across items supported? -->
+
+## What the paper does not let a reader check
+
+<!-- Tests not reported, choices not described (estimator, missing data,
+anchor, cutoff source), tables left out (loadings, residual correlations,
+thresholds), and whether data and code are shared. Say which claims rest on
+these unchecked steps. -->
+
+-
+
+## Methods then and now
+
+<!-- Hold the paper to the methods of its time, and say so. Then note where
+later methods work shows a choice to be unreliable (e.g. fixed fit cutoffs,
+unconditional item fit, centred DIF anchors), and how far the result can be
+trusted today. Keep the two apart so the appraisal reads as a judgement of the
+evidence, not of the authors. -->
+
+## Citation discipline
+
+<!-- Are methodological choices cited to peer-reviewed methods papers, or to
+applied papers that used the method, RMT/rasch.org notes, software manuals or
+a book alone? Can the reader retrieve the cited sources? A choice resting on
+an applied paper or an unreviewed note is less secure than it looks. A
+documented simulation preprint with code is weaker than a peer-reviewed paper
+but stronger than an undocumented note. -->
+
+## Evidence that would settle the open questions
+
+<!-- For a systematic reviewer, or a reader planning their own study: which
+analyses, on which data, would resolve each issue above (e.g. a
+simulation-based fit test, a local dependence test, DIF for a group the
+intended use needs, a strict invariance test). Say whether a reanalysis of
+shared data would do, or whether new data are needed. -->
+
+1.
