@@ -35,8 +35,10 @@ clear whose work it is, or whether it is published, ask.
    judge which of the paper's measurement claims the reported evidence
    supports, and what that means for anyone using the scores. Output: an
    appraisal memo (`templates/appraisal.qmd`) with each issue ranked as
-   **undermines a main claim**, **weakens a claim** or **minor**, and with the
-   consequence for users in place of a fix.
+   **undermines a main claim** (the claim does not stand on the reported
+   evidence), **weakens a claim** (the claim may hold, but the evidence is
+   thinner than presented) or **minor**, and with the consequence for users in
+   place of a fix.
 3. **Referee report.** Someone else's manuscript, reviewed for a journal.
    Output: a reviewer report (`templates/referee-report.qmd`) addressed to the
    authors and editor. Manuscripts under review are confidential. Do not send
@@ -85,10 +87,17 @@ does not need.
   gap in the evidence, not evidence that the criterion holds.
 - What the reader wants the paper for (choosing an instrument, a particular
   population or language version, a total versus subscale score). The same
-  weakness can matter for one use and not another.
+  weakness can matter for one use and not another. If the intended use is not
+  stated, ask for it, or appraise the uses the paper itself recommends.
 - Hold the paper to the methods of its time, but say when later methods work
   shows a choice to be unreliable (for example a fixed fit cutoff), since that
-  affects how far the result can be trusted today.
+  affects how far the result can be trusted today. Keep the two judgements
+  apart, so the appraisal reads as a judgement of the evidence and not of the
+  authors.
+- For each open issue, say which analysis would settle it (for example a
+  simulation-based fit test, a local dependence test, DIF for a group the
+  intended use needs, a strict invariance test) and whether a reanalysis of
+  shared data would do or new data are needed.
 
 **Referee report.**
 
@@ -857,9 +866,12 @@ avoidable rejections come from.
   test, which cutoff was used, and how is it justified? Any criterion without
   a test is the first thing a reviewer will ask about.
 
-Rank each issue as **must fix before submission**, **should fix** or
-**consider**, and give the concrete fix (the analysis to add, the sentence to
-change, the citation to add).
+Rank each issue as **must fix before submission** (a reviewer would likely
+reject the paper or ask for major revision), **should fix** (a reviewer would
+likely ask for it) or **consider** (it would make the paper stronger). A
+criterion that applies to the model but has no reported test is a must fix.
+Give the concrete fix (the analysis to add, the sentence to change, the
+citation to add).
 
 ## Software to recommend
 

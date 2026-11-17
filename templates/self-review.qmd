@@ -15,19 +15,11 @@ citation-location: document
 
 <!--
 TEMPLATE for reviewing your own psychometric analysis and manuscript before
-submission. Delete this comment and every prompt comment before rendering.
-Keep only the sections that apply. Requires apa.csl and a refs.bib in this same
-folder (Typst cannot read a bibliography outside the render folder). Copy
-apa.csl from the skill's references/ folder, and copy the cited entries from
-references/refs.bib into the local refs.bib.
-
-Inputs: the manuscript draft, the analysis code and its output, and the target
-journal's reporting requirements.
-
-Rank every issue as MUST FIX (a reviewer would likely reject or ask for major
-revision), SHOULD FIX (a reviewer would likely ask) or CONSIDER (would make the
-paper stronger). Give each issue a concrete fix: the analysis to add, the
-sentence to change, or the citation to add.
+submission. This file gives the structure only. What to check, and the methods
+citations, are in SKILL.md. Delete this comment and every prompt comment
+before rendering, and keep only the sections that apply. Inputs: SKILL.md
+"First, gather the inputs". Ranking of issues: SKILL.md "Extra checks in
+self-review". Rendering setup: SKILL.md "Output".
 -->
 
 ## Verdict
@@ -53,9 +45,8 @@ file), why a reviewer would object (with a methods citation), and the fix. -->
 ## Criterion by criterion
 
 <!-- One short paragraph per criterion: which test was reported, which cutoff,
-how the cutoff is justified, and what a reviewer would ask. Mark an
-applicable criterion with no reported test as MUST FIX. Drop rows that do not
-apply to the model (e.g. threshold ordering for dichotomous items). -->
+how the cutoff is justified, and what a reviewer would ask. Drop rows that do
+not apply to the model. -->
 
 | Criterion | Test reported | Cutoff and justification | Status |
 |---|---|---|---|
@@ -68,109 +59,58 @@ apply to the model (e.g. threshold ordering for dichotomous items). -->
 
 ### Sample size and power
 
-<!-- Is N large enough to detect misfit, local dependence and DIF, not only to
-estimate the parameters? Is "no problem found" presented as preliminary where
-power is low? [@johanssonSimulationbasedCutoffsConditional2026] -->
+<!-- SKILL.md "Cross-cutting concern 1: sample size and power". -->
 
 ### Cutoffs
 
-<!-- List every fixed cutoff used (MSQ ranges, Q3 > 0.2, eigenvalue > 2.0,
-Hu and Bentler, DeltaCFI 0.01, 0.5-logit DIF). Replace each with a
-simulation-based cutoff or justify it with a methods paper
-[@mullerItemFitStatistics2020; @johanssonDetectingItemMisfit2025;
-@johanssonSimulationbasedCutoffsConditional2026;
-@mcneishHowPsychologistsDetermine2026]. For each, ask what it was derived
-from and whether it generalizes to this model, estimator and sample.
-Item-restscore: bootstrap p-values, not the asymptotic ones
-[@kreinerNoteItemRestscore2011;
-@johanssonCalibrationAsymptoticItemRestscore2026]. -->
+<!-- SKILL.md "Cross-cutting concern 2: rule-of-thumb versus
+simulation-based cutoffs". List every fixed cutoff used. -->
 
 ### CFA model fit
 
-<!-- See SKILL.md "CFA, MGCFA and bifactor model fit". Skip if no CFA.
-- Which tool gave the cutoffs, and is the model inside its scope (ordinal
-  data, higher-order, bifactor, invariance)?
-- Any "NONE" results reported as inconclusive, not as a pass?
-- Does the text say what size of misfit a pass excludes?
-- Cutoffs recomputed after each model change?
-- Full loading matrix, factor correlations and residual correlations reported?
-- Invariance: dependent groups modelled as such; scalar level for means,
-  strict for variances, reliability or a shared cut score; an effect size
-  (dMACS) alongside the cutoffs.
-- Bifactor: strength indices with CIs, and a stated use (total score,
-  subscales or both) that the indices support. -->
+<!-- SKILL.md "CFA, MGCFA and bifactor model fit". Skip if no CFA. -->
 
 ### Many-facet / rater designs
 
-<!-- See SKILL.md "Many-facet Rasch models and rater-mediated designs". Skip
-if no MFRM. Data and code shared? Dependence across criteria within rater x
-object checked? Rater fit against bootstrap critical values, recomputed after
-removing underfitting raters? Near-extreme raters and the fair-average spread
-reported? Separation reliability with an interval? -->
+<!-- SKILL.md "Many-facet Rasch models and rater-mediated designs". Skip if
+no MFRM. -->
 
 ### Reliability and individual change
 
-<!-- Reliability with a CI, plus conditional reliability or SE across the
-score range [@mcneishReliabilityRepresentativenessHow2025]. If individual
-change is claimed: exact, sample-specific critical values for the Rasch change
-index, not 1.96, and a Q3 screen for carry-over between occasions
-[@johanssonExactNullRasch2026]. -->
+<!-- SKILL.md "Additional required checks", items 5 and 9. -->
 
 ### Estimator
 
-<!-- An ordinal estimator (WLSMV/ULSMV) throughout as the starting point.
-MLR only with evidence that thresholds are close to equally spaced, not
-because skewness is low. No ML vs WLSMV table as a "sensitivity analysis".
-Missing-data option under that estimator (listwise, pairwise or MI) and n per
-model stated. -->
-
+<!-- SKILL.md "Methodological hygiene". -->
 
 ### 1. Unidimensionality
 
-<!-- See SKILL.md section 1. -->
+<!-- SKILL.md section 1. -->
 
 ### 2. Local independence
 
-<!-- See SKILL.md section 2. Was local dependence tested at all, with the items
-unaltered first? -->
+<!-- SKILL.md section 2. -->
 
 ### 3. Invariance (DIF)
 
-<!-- See SKILL.md section 3. Which anchor was used? Is DIF resolved stepwise?
-Is threshold-level DIF checked, and is DIF impact quantified? -->
+<!-- SKILL.md section 3. -->
 
 ### 4. Monotonicity
 
-<!-- See SKILL.md section 4. Item-level threshold table with SEs. Any
-disordered thresholds examined (labels, scoring key, frequencies), no
-collapsing solely because of disorder, any collapsing presented as
-provisional, and reliability reported for the final scoring (both if
-collapsed). If a bipolar agreement scale has a neutral middle category,
-say whether it may have been used as "don't know" and how this was handled
-[@ostiniPolytomousItemResponse2006; @anselmiAssessingThresholdOrdering2026].
-PCM as default, and evidence of equal threshold spacing if the RSM is used. -->
+<!-- SKILL.md section 4. -->
 
 ## Consistency checks
 
-<!-- Tick each after checking it against the analysis output. -->
+<!-- SKILL.md "Extra checks in self-review" and "Additional required checks",
+item 6. Tick each after checking it against the analysis output. -->
 
-- [ ] Every number in the abstract, text and tables matches the output.
-- [ ] Item counts are given with their number of response categories.
-- [ ] Sample size is stated for each analysis, with how missing data were
-  handled.
-- [ ] The estimator, software and package versions, cutoffs, iterations and
-  seeds in the Methods are the ones in the code.
-- [ ] Dropped items and respondents are reported, with the reason.
-- [ ] Every methods choice is cited to a peer-reviewed methods paper (or a
-  documented simulation preprint, labelled as such), not an applied paper, an
-  RMT/rasch.org note, a software manual or a book alone.
-- [ ] The introduction appraises earlier studies (estimator, cutoffs, local
-  dependence), not only lists their results.
-- [ ] The conclusion matches the preferred model and the cited evidence (e.g.
-  a bifactor result and a "two separable subscales" conclusion).
-- [ ] The reporting recommendations in [@johanssonValidReliableBasic2026] and
-  any journal guideline are covered.
-- [ ] Code and data availability are stated.
+- [ ] Numbers
+- [ ] Code against text
+- [ ] Reporting
+- [ ] Reproducibility
+- [ ] Methods citations
+- [ ] Appraisal of earlier studies in the introduction
+- [ ] Conclusion matches the preferred model and the cited evidence
 
 ## Anticipated reviewer questions
 
