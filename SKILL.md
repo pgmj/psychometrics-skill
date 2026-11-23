@@ -832,9 +832,13 @@ facets model.
   was judged against fixed cutoffs, and whether local dependence was checked.
 - Distinguish underfit from overfit explicitly. Relate item fit to CFA loadings
   or IRT discrimination.
-- Unconditional item fit (Winsteps, RUMM, TAM, eRm) is unreliable from about
-  N = 200 [@mullerItemFitStatistics2020]. Use conditional item fit (iarm,
-  easyRasch2). Outfit rarely adds value over infit
+- Unconditional item fit (Winsteps, RUMM, TAM, eRm) judged against fixed
+  mean-square ranges is unreliable from about N = 200
+  [@mullerItemFitStatistics2020]. Conditional item fit (iarm, easyRasch2,
+  DIGRAM) does not remove the need for simulation-based cutoffs, and
+  whether it outperforms unconditional fit once both use such cutoffs has
+  not been studied (see "Software and default settings"). Outfit rarely
+  adds value over infit
   [@mullerItemFitStatistics2020; @johanssonDetectingItemMisfit2025;
   @johanssonSimulationbasedCutoffsConditional2026].
 - Estimation method matters when the software uses joint maximum likelihood
@@ -892,6 +896,172 @@ citation to add).
   ECV and PUC, with bootstrap intervals by resampling.
 - **DIGRAM**: graphical loglinear Rasch models (Windows, WINE on Mac and
   Linux).
+
+## Software and default settings
+
+Do not state what a program does by default from memory. Estimation
+methods, fit statistics and threshold parameterizations differ between
+programs and between versions, and a wrong claim about them undermines the
+whole review. Use, in this order: what the manuscript reports, this section,
+and the program's documentation for the version used. If a program or a
+field is not covered here, say that the setting is unverified and ask the
+authors to report it. Never fill the gap by analogy with another program.
+
+| Program | Item estimation | Person estimation | Item fit | Checked |
+|---|---|---|---|---|
+| eRm (R) | CML only. There is no MML or JML option. | ML with spline interpolation for extreme and unobserved scores (`person.parameter()`) | Unconditional: `itemfit()` takes the person estimates from `person.parameter()` | eRm 1.0.10, help pages for `RM`, `PCM`, `RSM`, `person.parameter`, `itemfit.ppar` |
+| psychotools (R) | not yet checked | not yet checked | None: no infit or outfit function | psychotools 0.7.7 exports |
+| iarm (R) | Uses a model fitted by eRm (`RM`, `PCM`) or psychotools (`pcmodel`) | not yet checked | Conditional: `out_infit()` | iarm 0.4.4, help page and source of `out_infit`, `boot_fit` |
+| easyRasch2 (R) | not yet checked | not yet checked | Conditional infit via `iarm::out_infit()` | easyRasch2 1.4.0 source |
+| mirt (R) | MML with the EM algorithm by default (`mirt(method = "EM")`) | EAP by default (`fscores(method = "EAP")`) | Unconditional: `itemfit(fit_stats = "infit")` uses person estimates (`Theta`, EAP by default) | mirt 1.48, help pages for `mirt`, `fscores`, `itemfit` |
+| TAM (R) | MML (`tam.mml`) or JML (`tam.jml`), chosen by the function called | not yet checked | Unconditional: `tam.mml.fit()` draws abilities from each person's posterior, `tam.jml.fit()` uses the JML person estimates | TAM 4.3.25, help page and source of `tam.fit` |
+| lavaan (R, CFA) | not yet checked | not applicable | not applicable | |
+| RUMM2030 | Pairwise conditional estimation | not yet checked. Extreme scores get an estimate. | Unconditional: fit residual, a modified outfit on a z scale, flagged outside ±2.5 by default | Estimation: RUMM Laboratory FAQ (2026-11-23). Fit residual: user (2026-11-18), no public documentation found |
+| Winsteps | JML by default. `CMLE=Yes` adds CML estimates (default `No`), but most output, including fit, stays based on JML | not yet checked | Unconditional: residuals from model expectations at the estimated measures | Winsteps online manual, pages `cmle.htm`, `misfitdiagnosis.htm` (2026-11-23) |
+| Facets | JML, with pairwise estimation for `Models=?,-?`. No CML option. | not yet checked | Unconditional | Estimation: Facets online manual, `estimationconsiderations.htm` (2026-11-23). Fit: user (2026-11-23) |
+| DIGRAM | CML | Höglund's exact (interval) estimates, ML and weighted ML (WML), all as functions of the total score | Conditional infit and outfit, and item-rest-score gamma, all given the total score. Significance marked after Benjamini-Hochberg adjustment | Kreiner, *Item analysis in DIGRAM 5.01: guided tours* (2023), pp. 8, 49, 55-56, 59 |
+
+**Conditional or unconditional item fit.** This is the first thing to
+establish about any item fit result. Unconditional infit and outfit compare
+responses with expectations computed from estimated person parameters. Their
+distribution under the model depends on sample size and item properties, so
+fixed mean-square ranges flag too many or too few items, and they are
+unreliable from about N = 200. Conditional fit statistics compare responses
+with their expectations given the total score, which involves no person
+estimates [@mullerItemFitStatistics2020]. When a manuscript reports infit
+or outfit, find out which kind it is from the software and function used.
+If that is not stated, ask.
+
+The larger issue is how the statistic is judged. Conditional item fit
+does not justify a rule-of-thumb cutoff either: its distribution under the
+model also varies with sample size and with how the item is targeted
+to the sample, so it needs a simulation-based cutoff
+[@johanssonDetectingItemMisfit2025;
+@johanssonSimulationbasedCutoffsConditional2026]. With simulation-based
+cutoffs, conditional and unconditional statistics may be equally valid, but
+no published study has compared them under those conditions. Do not
+criticize unconditional fit as such when it is judged against a
+simulation-based cutoff. Criticize fixed cutoffs, whichever statistic they
+are applied to.
+
+Per program, the entries below record the settings that affect a review.
+Write "not yet checked" rather than leaving a field out, so the gap is
+visible.
+
+<!-- Template for one program. Copy, fill in, keep the source line.
+### <Program> (<version checked>)
+- Models: which models it fits (RM, RSM, PCM, GRM, 2PL, MFRM, ...).
+- Item estimation: default and alternatives (CML, MML, JML, pairwise).
+- Person estimation: default and alternatives (ML, WLE, EAP), and how
+  extreme scores are handled.
+- Identification: what is fixed (item mean 0, first item, person mean 0).
+- Thresholds: how they are reported (Andrich thresholds, step parameters,
+  relative to item location or not), and what happens to empty categories.
+- Item fit: which statistics, conditional or unconditional, and any
+  cutoffs the output flags by default.
+- Other tests: local dependence, DIF, dimensionality, reliability index.
+- Missing data: how incomplete response vectors are handled.
+- Common misstatements: claims about it seen in manuscripts or from
+  models, with the correction.
+- Source: help page, manual section or output, with version and date.
+-->
+
+### eRm (1.0.10)
+
+- Models: dichotomous Rasch model (`RM`), rating scale model (`RSM`),
+  partial credit model (`PCM`), and linear extensions (`LLTM`, `LRSM`,
+  `LPCM`).
+- Item estimation: CML for all of these. eRm has no option for MML or JML.
+- Person estimation: ML via `person.parameter()`, with spline interpolation
+  for persons with extreme scores and for unobserved scores. With missing
+  data, persons are estimated within each missing-value pattern.
+- Item fit: `itemfit()` and `personfit()` work on the person estimates
+  from `person.parameter()`, so infit and outfit are unconditional.
+- Common misstatements: that eRm uses MML by default, or that MML is
+  available. Both are wrong.
+- Source: eRm 1.0.10 help pages for `RM`, `RSM`, `PCM`,
+  `person.parameter` and `itemfit.ppar`, checked 2026-11-18.
+
+### iarm (0.4.4)
+
+- Models: works on a Rasch or partial credit model fitted with `eRm::RM`,
+  `eRm::PCM` or `psychotools::pcmodel`. Incomplete response vectors are
+  dropped and the model is refitted on complete cases, with a message.
+- Item fit: `out_infit()` gives conditional infit and outfit, computed from
+  the distribution of the item response given the total score. Its p-values
+  come from a normal approximation to the standardized statistic.
+- Bootstrap p-values: `boot_fit()` gives parametric bootstrap p-values for
+  the same statistics. We know of no simulation study of their
+  calibration, so treat them as unvalidated.
+- Source: iarm 0.4.4 help page and source code (GitHub), checked
+  2026-11-18.
+
+### RUMM2030 (version not recorded)
+
+- Item estimation: a pairwise conditional method, which removes the person
+  parameters as CML does.
+- Item fit: the fit residual, a modified unconditional outfit statistic
+  transformed to a z scale. The program flags values outside ±2.5 by
+  default. Like other unconditional statistics, its distribution under the
+  model depends on sample size [@mullerItemFitStatistics2020], so the fixed
+  ±2.5 range is not a calibrated test.
+- Multiplicity: the program reports p-values with a correction for
+  multiple testing, probably Bonferroni (not yet confirmed).
+- Keep estimation and fit apart: the item parameters are estimated
+  conditionally, but the fit residual is an unconditional statistic.
+- Source: estimation from the RUMM Laboratory FAQ (rummlab.com.au/faqs,
+  checked 2026-11-23): "RUMM2030 uses the Pairwise Conditional Estimation
+  procedure", in which the person parameters are eliminated. The FAQ also
+  says that all residual statistics have an expected mean of 0 and SD of 1
+  but are approximations, not strictly normal. The fit residual formula,
+  the ±2.5 default and the Bonferroni adjustment are from the user
+  (2026-11-18). No public RUMM documentation of them was found.
+
+### Winsteps (online manual, 2026-11-23)
+
+- Item estimation: joint maximum likelihood (JML) by default. `CMLE=Yes`
+  computes conditional maximum likelihood (CML) estimates as well (the
+  default is `CMLE=No`), but "Most of the Winsteps output continues to be
+  based on the JMLE estimates". So a manuscript that says it used CML in
+  Winsteps may still report JML-based fit statistics. If a manuscript
+  names Winsteps but not the estimation method, it most likely used JML.
+  Ask the authors to state it. For what JML implies compared with CML and
+  MML, see [@robitzschComprehensiveSimulationStudy2021].
+- Item fit: infit and outfit are mean squares of residuals from the model
+  expectations at the estimated measures, so they are unconditional.
+- Source: Winsteps online manual, pages `cmle.htm` and
+  `misfitdiagnosis.htm`, checked 2026-11-23. The manual's
+  `estimation.htm` page still lists CMLE among methods "not implemented in
+  Winsteps", which is out of date.
+
+### Facets (online manual, 2026-11-23)
+
+- Item estimation: "Facets generally uses JMLE", and a pairwise method
+  (PMLE) for `Models=?,-?`. There is no CML option.
+- Item fit: unconditional (user, 2026-11-23).
+- Source: Facets online manual, page `estimationconsiderations.htm`,
+  checked 2026-11-23.
+
+### DIGRAM (guided tours for version 5.01, 2023)
+
+- Item estimation: CML, "since these estimates are known to be consistent
+  and do not require any assumptions on the distribution of the person
+  parameters" (p. 49).
+- Item fit: "conditional Outfits and Infits comparing observed item
+  responses to the expected responses under the conditional distribution
+  of responses given the total score" (p. 55), plus the item-rest-score
+  gamma, also assessed given the total score. The output gives each
+  statistic with its SD and p-value. The guide does not say how the
+  p-values are computed and refers to Kreiner and Christensen (2011,
+  *Advances in Applied Statistics*) for details.
+- Multiplicity: fit tables mark significance after Benjamini-Hochberg
+  adjustment at FDR 5%, 1% and 0.1%, so they control the false discovery
+  rate, not the familywise error rate.
+- Person estimation: Höglund's exact interval estimates, ML and WML
+  estimates, each a function of the total score. DIGRAM reports bias, RMSE
+  and SEM for each score.
+- Source: Kreiner, *Item analysis in DIGRAM 5.01: guided tours* (2023),
+  supplied by the user, read 2026-11-23.
 
 ## Output
 
