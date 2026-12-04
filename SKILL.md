@@ -236,6 +236,14 @@ analysis with the items unaltered first.
   score [@bjornerDifferentialItemFunctioning1998;
   @kreinerAnalysisMultidimensionalContingency1987] and Rasch trees
   [@stroblRaschTreesNew2015] are methods papers for the common tests.
+- Comparing item means or item-level effect sizes between samples, for
+  example a translation against data from the original-language version, is
+  not a DIF test. A difference in the samples' trait distributions shifts
+  every item, and a ceiling or floor compresses the differences. DIF is a
+  difference between groups at the same trait level, so ask for a test
+  conditional on the trait [@bjornerDifferentialItemFunctioning1998]. If the
+  authors hold the raw data from both samples, the conditional test needs no
+  new data.
 - Evaluate threshold-level DIF (differential step functioning), not only the
   average item location. Treat continuous covariates (e.g. age) continuously
   via Rasch trees [@stroblRaschTreesNew2015] or partial credit trees
@@ -374,6 +382,22 @@ change.
    @greenTechnicalGuidelinesAssessing1984]. Latent and manifest (observed
    score) reliability also differ, and the latent version is nearly always
    higher [@milanziReliabilityMeasuresItem2015], so ask which one is reported.
+   For ordinal items, Pearson-based alpha refers to the observed sum score,
+   which is the score users compute, so it is not wrong for being
+   Pearson-based. Ordinal alpha (from polychoric correlations) is not a
+   correction. It describes a hypothetical continuous version of the items,
+   not the observed score, and should not be reported as the reliability of
+   the scale [@chalmersMisconceptionsLimitedUsefulness2018]. Omega from a
+   linear factor model of skewed ordinal items rests on a misspecified model,
+   so ask for the reliability of the observed sum score derived from an
+   ordinal factor model instead [@greenReliabilitySummedItem2009]. The linear
+   and ordinal coefficients agree when the linear model fits, and differ most
+   when items with the same loading are skewed in opposite directions
+   [@greenReliabilitySummedItem2009, p. 161]. The ordinal coefficient is the
+   default in `semTools::compRelSEM()` (`ord.scale = TRUE`, checked in
+   semTools 0.5.10). The same function with `ord.scale = FALSE` gives the
+   hypothetical latent-response value, and with equal loadings, ordinal
+   alpha.
    For
    a bifactor model, report omega-hierarchical and omega-hierarchical-subscale,
    not one total omega.
@@ -816,6 +840,32 @@ facets model.
     indices come from different input matrices and are not on the same scale,
     so agreement does not reassure and disagreement does not diagnose. Ask for
     one categorical estimator throughout.
+- The same equal-spacing assumption enters through item-level analyses outside
+  the CFA, where it is easier to miss. Item means and SDs, Cohen's d or
+  t-tests per item, PCA or EFA on Pearson correlations, and omega from a
+  linear factor model all treat the category codes as equally spaced numbers.
+  Metric models of ordinal data can produce false alarms, missed effects and
+  inversions of the order of group means, and averaging several items does not
+  remove these problems [@liddellAnalyzingOrdinalData2018]. Even when the
+  metric means keep the order of the latent means, the metric effect size is
+  smaller than the latent one [@liddellAnalyzingOrdinalData2018, section 6].
+  The discrepancies grow with skew and with ceiling or floor effects, and
+  agreement between a mean-based and an ordinal effect size in one dataset
+  does not guarantee it in another [@brauerWhenMeanMisleading2025]. Ask for:
+  - the category distribution of each item (frequencies or stacked bars),
+    with or in place of item means and SDs,
+  - group comparisons of single items from an ordinal model (cumulative
+    probit or logit) or with an ordinal effect size,
+  - PCA or EFA on polychoric correlations, or an ordinal IRT model.
+
+  Look for inconsistency within the paper, such as Spearman correlations
+  chosen "because the scales are ordinal" while every item-level analysis
+  treats the same items as interval. Rasch and IRT models are ordinal by
+  design, so this point mainly concerns classical test theory and CFA work.
+  The same problems apply to sum and mean scores
+  [@liddellAnalyzingOrdinalData2018, section 7], but in a validation review
+  raise them first where the paper's measurement evidence rests on
+  item-level analyses.
 - Missing data under WLSMV: lavaan offers listwise or pairwise deletion.
   Multiple imputation before WLSMV, or a full-information ordinal (IRT)
   estimator, are the alternatives that use all the data. Ask which was used,
