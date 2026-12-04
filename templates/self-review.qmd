@@ -118,3 +118,7 @@ item 6. Tick each after checking it against the analysis output. -->
 manuscript should already contain, or the change that provides it. -->
 
 1.
+
+<!-- Replace <SKILL VERSION> with the version in the SKILL.md header. -->
+
+*Prepared with the psychometrics-review skill, version <SKILL VERSION>.*

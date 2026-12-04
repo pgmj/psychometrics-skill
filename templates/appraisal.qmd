@@ -137,3 +137,7 @@ data and code are shared. Say which claims rest on these unchecked steps. -->
 "First, gather the inputs", appraisal. -->
 
 1.
+
+<!-- Replace <SKILL VERSION> with the version in the SKILL.md header. -->
+
+*Prepared with the psychometrics-review skill, version <SKILL VERSION>.*

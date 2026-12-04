@@ -105,3 +105,9 @@ before the measurement claims stand. -->
 Best wishes,
 
 Anonymous reviewer
+
+<!-- Record the skill version (SKILL.md header) in your own notes, not in this
+report. Whether to disclose AI assistance to the journal is the reviewer's
+decision under the journal's policy (see README, "Confidentiality when
+refereeing"). -->
+

@@ -11,6 +11,8 @@ description: >-
   measurement criteria (unidimensionality, local independence, invariance/DIF,
   monotonicity), pushes fixed rule-of-thumb cutoffs toward simulation-based
   ones, and cites methods papers from the bundled reference library.
+metadata:
+  version: "0.4.0"
 ---
 
 # Psychometric review
@@ -1128,6 +1130,11 @@ entries the report cites from `references/refs.bib`. Render with
 `quarto render <file>.qmd --to typst` and confirm that no citation keys are
 unresolved.
 
+In the self-review and appraisal templates, replace `<SKILL VERSION>` with
+`metadata: version` from this file's header, so the memo records which
+version of the guidance produced it. In a referee report, leave the version
+out of the report itself.
+
 Without Quarto, write the same structure in Markdown, with citations as
 author-year text and a reference list at the end.
 
@@ -1149,3 +1156,4 @@ self-review memo opens with the must-fix list.
   cited in this guide and the templates is in it.
 - `references/apa.csl`: APA 7th edition citation style (CC BY-SA 3.0, from
   the Citation Style Language project).
+- `NEWS.md`: changes by version.

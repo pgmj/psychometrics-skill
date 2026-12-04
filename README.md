@@ -43,6 +43,15 @@ recommendation is tied to a methods paper in `references/refs.bib`.
 | `templates/referee-report.qmd` | Template for a reviewer report to a journal. |
 | `references/refs.bib` | Reference library (BibTeX), grouped by topic. Every citation key used in `SKILL.md` and the templates is in it. |
 | `references/apa.csl` | APA 7th edition citation style for rendering. |
+| `NEWS.md` | What changed in each version, and whether earlier reviews could now read differently. |
+
+## Versions and updates
+
+The version number is in the `SKILL.md` header (`metadata: version`), and
+the self-review and appraisal templates record it in each memo. `NEWS.md`
+lists the changes in each version. To update a cloned copy, run `git pull`
+in its folder. If you uploaded or pasted `SKILL.md` elsewhere, compare its
+version with the one in this repository and replace it if it is older.
 
 ## How to use it
 
