@@ -37,11 +37,13 @@ SKILL.md "Three modes" and "First, gather the inputs". Style: SKILL.md
 
 <!-- Two short paragraphs: (1) credit real strengths and state the need the
 paper addresses; (2) name the one or two issues that run through the review and
-the overall recommendation. -->
+the overall recommendation. Recommendation and strengths: SKILL.md "First,
+gather the inputs", referee report, and "What counts as evidence". -->
 
 ## Strengths
 
-<!-- Bullet the things done well. -->
+<!-- Bullet the things done well. Results that do not count as evidence are
+not strengths. -->
 
 ## Two issues that run through the analysis
 

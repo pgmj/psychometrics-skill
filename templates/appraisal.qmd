@@ -30,9 +30,9 @@ individual items, change scores). -->
 
 ## Bottom line
 
-<!-- Two or three sentences per intended use: supported by the reported
-evidence, supported with caveats, or not supported? Name the one or two issues
-that drive the verdict. -->
+<!-- Per intended use: supported or not supported by the reported evidence,
+with the one or two issues that drive the verdict. Verdict rules: SKILL.md
+"First, gather the inputs", appraisal, and "What counts as evidence". -->
 
 ## What the paper claims
 

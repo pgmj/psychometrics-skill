@@ -24,8 +24,9 @@ self-review". Rendering setup: SKILL.md "Output".
 
 ## Verdict
 
-<!-- Two or three sentences: is the manuscript ready to submit, and what are the
-one or two issues that matter most? -->
+<!-- Two or three sentences: ready or not ready to submit, and the one or two
+issues that matter most. Verdict rules: SKILL.md "Extra checks in
+self-review" and "What counts as evidence". -->
 
 ## Must fix before submission
 

@@ -6,6 +6,27 @@ version adds guidance, sections or references. A patch fixes wording or
 citations without changing the advice. Each entry says whether a review made
 with the previous version could now read differently.
 
+## 0.5.0 (2026-12-04)
+
+- New section "What counts as evidence" in the evaluation framework, for all
+  three modes. Only results that could have gone against a claim with a
+  known or justified error rate count as support. Fit judged against fixed
+  cutoffs, exploratory analyses of the data a model was then fitted to, and
+  checks with no stated criterion do not, and a criterion supported only by
+  these is untested.
+- Appraisal: the bottom-line verdict is "supported" or "not supported by the
+  reported evidence", and cannot be more favourable than the most severe
+  issue ranked against the claim. "Supported with caveats" is removed from
+  the template.
+- Self-review: a criterion whose only evidence does not count is a must fix,
+  and the verdict is "not ready to submit" while any must fix remains.
+- Referee report: if a main claim does not stand on the reported evidence,
+  the recommendation is at least major revision. Results that do not count
+  as evidence are not listed as strengths.
+- Earlier reviews: may have given more favourable verdicts, ranks or
+  recommendations than their own issues allowed, or counted fixed-cutoff fit
+  or an exploratory component pattern as support.
+
 ## 0.4.0 (2026-12-04)
 
 - New guidance on item-level analyses of ordinal items outside the CFA

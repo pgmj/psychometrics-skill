@@ -12,7 +12,7 @@ description: >-
   monotonicity), pushes fixed rule-of-thumb cutoffs toward simulation-based
   ones, and cites methods papers from the bundled reference library.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Psychometric review
@@ -100,6 +100,12 @@ does not need.
   simulation-based fit test, a local dependence test, DIF for a group the
   intended use needs, a strict invariance test) and whether a reanalysis of
   shared data would do or new data are needed.
+- The bottom-line verdict on each claim is "supported by the reported
+  evidence" or "not supported by the reported evidence", judged by "What
+  counts as evidence" below. It cannot be more favourable than the most
+  severe issue ranked against that claim: one issue that undermines a claim
+  makes the verdict "not supported". An issue that weakens a claim is stated
+  alongside a "supported" verdict, not folded into a softer label.
 
 **Referee report.**
 
@@ -112,6 +118,16 @@ does not need.
   for our aims" is not a rebuttal. Say so and restate what was asked for.
 - If the paper has no page or line numbers, quote the passage being commented
   on so the authors can find it.
+- The recommendation is the reviewer's decision, but it must not contradict
+  the report. If a main claim does not stand on the reported evidence (see
+  "What counts as evidence" below), the recommendation is at least major
+  revision. If the fix needs new data, for example an independent sample to
+  confirm a model modified on the present data, major revision and reject
+  are both defensible. Say which claims would remain unsupported without the
+  new data, and leave the choice to the reviewer.
+- Results that do not count as evidence are not listed as strengths. Credit
+  what was done well (a preregistration, shared data, a clear rationale), not
+  a fit verdict that rests on fixed cutoffs.
 
 Read everything before writing. Map each measurement claim to the criterion it
 belongs to, then check each criterion in turn.
@@ -122,6 +138,25 @@ Structure the methods and results critique around the four criteria that
 underpin interval-level measurement [@christensenPsychometricValidationPROM2021;
 @kreinerValidityObjectivityReflections2007]. Two concerns usually cut across all
 four. Raise them once, up front.
+
+### What counts as evidence
+
+This applies in all three modes. Count as support for a claim only results
+that could have gone against it with a known or justified error rate: a test
+with a calibrated null, or an index judged against a simulation-based cutoff
+for this model and data. The following do not count as support:
+
+- results judged against fixed cutoffs (see cross-cutting concern 2),
+- exploratory analyses (PCA, EFA) of the data a model was then fitted to,
+  and model modifications decided on those data,
+- checks with no stated criterion ("the pattern is clean", "loadings were
+  high").
+
+A criterion whose only reported evidence is of these kinds is untested. Judge
+a claim on the evidence that remains, before any qualifications, and do not
+grade one claim against a weaker one in the same paper. "Not supported by the
+reported evidence" means the claim is not shown, not that it is false. Say
+when no reported result refutes it either.
 
 ### Cross-cutting concern 1: sample size and power
 
@@ -925,7 +960,10 @@ avoidable rejections come from.
 Rank each issue as **must fix before submission** (a reviewer would likely
 reject the paper or ask for major revision), **should fix** (a reviewer would
 likely ask for it) or **consider** (it would make the paper stronger). A
-criterion that applies to the model but has no reported test is a must fix.
+criterion that applies to the model but has no reported test is a must fix,
+and so is one whose only evidence does not count ("What counts as
+evidence"). The memo's verdict is "not ready to submit" while any must fix
+remains.
 Give the concrete fix (the analysis to add, the sentence to change, the
 citation to add).
 
