@@ -21,9 +21,19 @@ with the previous version could now read differently.
 - The cutoff concern now comes before the sample size concern in all three
   templates, and before the criterion-by-criterion points in any report,
   including one laid out after an earlier report supplied by the user.
+- DIF: the anchor question now opens the DIF section, as the question to
+  settle before reading any item-level result. New caveat on which tests
+  need an anchor: a global likelihood ratio test (Andersen) does not, every
+  item-level test does, including Mantel-Haenszel, whose total-score
+  matching is an implicit all-items anchor. "What counts as evidence" now
+  excludes item-level DIF results with an unstated, all-other or centred
+  anchor when DIF may be unbalanced. New references: Andersen (1973),
+  Holland and Thayer (1986).
 - Earlier reviews: may have counted items failing the authors' own fixed
   criteria as misfit, or led with that count instead of the request for
-  simulation-based cutoffs.
+  simulation-based cutoffs. They may also have read item-level DIF results
+  without first asking how the groups were linked, or treated
+  Mantel-Haenszel results as anchor-free.
 
 ## 0.5.0 (2026-12-04)
 

@@ -155,7 +155,10 @@ for this model and data. The following do not count as support:
 - exploratory analyses (PCA, EFA) of the data a model was then fitted to,
   and model modifications decided on those data,
 - checks with no stated criterion ("the pattern is clean", "loadings were
-  high").
+  high"),
+- item-level DIF results whose anchor is unstated, or is an all-other or
+  equal-mean (centred) anchor when DIF may be unbalanced, as evidence either
+  that an item has DIF or that it has none (see "3. Invariance (DIF)").
 
 A criterion whose only reported evidence is of these kinds is untested. Judge
 a claim on the evidence that remains, before any qualifications, and do not
@@ -307,6 +310,44 @@ analysis with the items unaltered first.
 
 ### 3. Invariance (DIF)
 
+The anchor comes first. Every item-level DIF result depends on how the
+groups' scales were linked, so ask which anchor was used before reading any
+of them.
+
+- The equal-mean-difficulty (centred) and all-other anchors produce
+  artificial DIF whenever DIF is unbalanced (including a single DIF item)
+  [@wangEffectsAnchorItem2004;
+  @kopfAnchorSelectionStrategies2015], and the false alarm rate of the
+  all-other anchor grows with sample size [@stroblAnchorPointSelection2021].
+  Rasch trees are affected too. Their detection rate falls when DIF is
+  unbalanced and as the share of DIF items grows, most of all in small samples
+  [@asamoahImpactsDIFItem2026].
+  Data-driven anchors such as the iterative forward method
+  [@kopfFrameworkAnchorMethods2015] or the Gini anchor point
+  [@stroblAnchorPointSelection2021] avoid this when most items are free of
+  DIF, an assumption that cannot be tested. Short anchors cost power, and at
+  least four anchor items are usually recommended. Where the anchor choice is
+  uncertain, ask for a sensitivity analysis with alternative anchor sets
+  [@teresiMethodologicalIssuesExamining2016].
+- Which tests need an anchor. A global test of whether any item parameter
+  differs between groups, such as Andersen's
+  [-@andersenGoodnessFitTest1973] likelihood ratio test, compares conditional
+  likelihoods fitted with and without group-specific item parameters. Its
+  result does not depend on how the scale is identified, so it needs no
+  anchor. It says only whether DIF is present, not in which items. Every
+  item-level test needs a link, explicit or implicit. The item-level
+  Mantel-Haenszel test is not anchor-free: the total score it matches on is
+  an implicit all-items anchor. If other items have DIF, the matching
+  criterion is contaminated, and artificial DIF follows
+  [@andrichRealArtificialDifferential2012]. Holland and Thayer
+  [-@hollandDifferentialItemFunctioning1986] recommended purifying the
+  matching criterion of items with DIF for this reason (an ETS research
+  report). The same holds for item-level tests that compare group-wise item
+  estimates, such as the Winsteps DIF contrast and its t-test. Ask how the
+  link was made, whichever item-level test was used.
+
+Then check the following.
+
 - Name the test and justify any magnitude threshold (e.g. 0.5 logit) with a
   methods paper, not an applied one. Partial gamma conditional on the total
   score [@bjornerDifferentialItemFunctioning1998;
@@ -337,22 +378,6 @@ analysis with the items unaltered first.
   @hagquistExplainingDifferentialItem2019]. Henninger et al.
   [-@henningerPartialCreditTrees2025] give a clear treatment of purification.
   It is implemented in `RMdifTree()` in easyRasch2 and its jamovi module.
-- Ask which anchor linked the groups' scales before reading item-level DIF
-  results. The equal-mean-difficulty (centred) and all-other anchors produce
-  artificial DIF whenever DIF is unbalanced (including a single DIF item)
-  [@wangEffectsAnchorItem2004;
-  @kopfAnchorSelectionStrategies2015], and the false alarm rate of the
-  all-other anchor grows with sample size [@stroblAnchorPointSelection2021].
-  Rasch trees are affected too. Their detection rate falls when DIF is
-  unbalanced and as the share of DIF items grows, most of all in small samples
-  [@asamoahImpactsDIFItem2026].
-  Data-driven anchors such as the iterative forward method
-  [@kopfFrameworkAnchorMethods2015] or the Gini anchor point
-  [@stroblAnchorPointSelection2021] avoid this when most items are free of
-  DIF, an assumption that cannot be tested. Short anchors cost power, and at
-  least four anchor items are usually recommended. Where the anchor choice is
-  uncertain, ask for a sensitivity analysis with alternative anchor sets
-  [@teresiMethodologicalIssuesExamining2016].
 
 ### 4. Monotonicity (ordered response thresholds)
 
