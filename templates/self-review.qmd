@@ -58,14 +58,15 @@ not apply to the model. -->
 | Reliability (with CI) | | | |
 | Targeting | | | |
 
-### Sample size and power
-
-<!-- SKILL.md "Cross-cutting concern 1: sample size and power". -->
-
 ### Cutoffs
 
 <!-- SKILL.md "Cross-cutting concern 2: rule-of-thumb versus
-simulation-based cutoffs". List every fixed cutoff used. -->
+simulation-based cutoffs", including "The manuscript's own decision
+rules". List every fixed cutoff used. -->
+
+### Sample size and power
+
+<!-- SKILL.md "Cross-cutting concern 1: sample size and power". -->
 
 ### CFA model fit
 

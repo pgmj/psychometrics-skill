@@ -12,7 +12,7 @@ description: >-
   monotonicity), pushes fixed rule-of-thumb cutoffs toward simulation-based
   ones, and cites methods papers from the bundled reference library.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Psychometric review
@@ -137,7 +137,10 @@ belongs to, then check each criterion in turn.
 Structure the methods and results critique around the four criteria that
 underpin interval-level measurement [@christensenPsychometricValidationPROM2021;
 @kreinerValidityObjectivityReflections2007]. Two concerns usually cut across all
-four. Raise them once, up front.
+four. Raise them once, up front, and put the cutoff concern (cross-cutting
+concern 2) first whenever the paper's verdicts rest on fixed values. The
+criterion-by-criterion points then refer back to it rather than argue each
+fixed value again.
 
 ### What counts as evidence
 
@@ -146,7 +149,9 @@ that could have gone against it with a known or justified error rate: a test
 with a calibrated null, or an index judged against a simulation-based cutoff
 for this model and data. The following do not count as support:
 
-- results judged against fixed cutoffs (see cross-cutting concern 2),
+- results judged against fixed cutoffs, in either direction: a pass under a
+  fixed rule is not evidence of fit, and a fail is not evidence of misfit
+  (see cross-cutting concern 2),
 - exploratory analyses (PCA, EFA) of the data a model was then fitted to,
   and model modifications decided on those data,
 - checks with no stated criterion ("the pattern is clean", "loadings were
@@ -200,6 +205,40 @@ fixed values a reviewer is tempted to supply in their place: a residual
 correlation of ±.10, a modification index above 10, an ECV of .70, a dMACS of
 .40. If a value has to be used, call it a heuristic and give its source, and
 do not let a verdict rest on it alone.
+
+**The manuscript's own decision rules.** Do not argue within a fixed rule,
+whether the authors' or a conventional one. Any fixed cutoff used as a
+decision rule is likely to be wrong for the data at hand, and a review that
+reasons inside it keeps the rule looking useful. In particular:
+
+- Do not tally verdicts under a fixed rule ("30 of 43 items misfit by your
+  own criterion"), and do not name items as misfitting or fitting because
+  they fall outside or inside a fixed range. A tally treats the rule as a
+  valid test, and it can mislead in either direction. In a large sample,
+  ZSTD flags trivial departures, and in a small one, MSQ ranges pass real
+  misfit. It also invites the wrong fix: the authors swap in another fixed
+  rule (for example "ignore ZSTD when MSQ is acceptable") and declare fit.
+- Report the statistics as values, and lead with the request for
+  simulation-based cutoffs. Strongly deviating values can be quoted as
+  reasons to look closer (an infit of 0.65 alongside redundant item wording,
+  for example), without a fit verdict attached.
+- When the authors' stated rule contradicts their stated conclusion, say so
+  once, as a problem of accurate reporting, and say in the same sentence
+  that the rule is not endorsed. For example: "The conclusion also does not
+  follow from the manuscript's own criterion, although that criterion is
+  not a valid basis for a verdict (see above)." The fix asked for is a
+  simulation-based cutoff, not text that matches the fixed rule.
+- Where no simulation-based method exists yet (some DIF magnitude
+  thresholds, parts of MFRM), say that no calibrated criterion is available
+  and ask for the values with intervals, without a verdict. Do not supply
+  another fixed value in its place.
+- This covers statistical decision rules: item fit, local dependence,
+  dimensionality, CFA fit and invariance indices, and DIF magnitude. Content
+  validity thresholds such as the minimum I-CVI are a different kind of
+  criterion and are not covered here.
+
+In self-review the same holds: a fixed rule that the analysis passes is a
+must fix, not a reassurance.
 
 The same applies to asymptotic p-values used as if they were exact. The
 item-restscore test compares the observed Goodman-Kruskal gamma between an
@@ -1155,7 +1194,10 @@ visible.
 
 ## Output
 
-Start from the template for the mode and fill it in:
+Start from the template for the mode and fill it in. If the user supplies
+an earlier report to use as a template instead, keep its layout but still
+place the cutoff concern ahead of the criterion-by-criterion points (see
+"The evaluation framework"):
 
 - Self-review: `templates/self-review.qmd`
 - Appraisal of a published paper: `templates/appraisal.qmd`

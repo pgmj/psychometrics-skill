@@ -6,6 +6,25 @@ version adds guidance, sections or references. A patch fixes wording or
 citations without changing the advice. Each entry says whether a review made
 with the previous version could now read differently.
 
+## 0.6.0 (2026-12-16)
+
+- New subsection "The manuscript's own decision rules" under cross-cutting
+  concern 2. A review no longer argues within a fixed cutoff, whether the
+  authors' or a conventional one: no tallies of items that "misfit by your
+  own criterion", no fit verdicts from fixed ranges, and no replacement fixed
+  values. Statistics are reported as values, and the request for
+  simulation-based cutoffs comes first. A contradiction between the authors'
+  rule and their conclusion is raised once, as a reporting problem, with the
+  rule explicitly not endorsed.
+- "What counts as evidence": a fail under a fixed rule is no more evidence
+  of misfit than a pass is evidence of fit.
+- The cutoff concern now comes before the sample size concern in all three
+  templates, and before the criterion-by-criterion points in any report,
+  including one laid out after an earlier report supplied by the user.
+- Earlier reviews: may have counted items failing the authors' own fixed
+  criteria as misfit, or led with that count instead of the request for
+  simulation-based cutoffs.
+
 ## 0.5.0 (2026-12-04)
 
 - New section "What counts as evidence" in the evaluation framework, for all

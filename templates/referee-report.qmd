@@ -47,14 +47,15 @@ not strengths. -->
 
 ## Two issues that run through the analysis
 
-### Sample size and statistical power
-
-<!-- SKILL.md "Cross-cutting concern 1: sample size and power". -->
-
 ### Rule-of-thumb cutoffs versus simulation-based cutoffs
 
 <!-- SKILL.md "Cross-cutting concern 2: rule-of-thumb versus
-simulation-based cutoffs". -->
+simulation-based cutoffs", including "The manuscript's own decision
+rules". -->
+
+### Sample size and statistical power
+
+<!-- SKILL.md "Cross-cutting concern 1: sample size and power". -->
 
 ### CFA model fit (if CFA, MGCFA or bifactor models are fitted)
 
